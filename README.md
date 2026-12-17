@@ -15,4 +15,4 @@ Terminaldeki adresi açıp bir il ve ilçe seç. Sonuç boşsa önce aynı konum
 
 ## İlgili proje
 
-[React ve .NET sürümü](https://github.com/alikorogluts/weather-app-tsx-.net) ayrı bir API ve Vite istemcisi kullanır.
+[React ve .NET sürümü](https://github.com/alikorogluts/weather-dashboard) ayrı bir API ve Vite istemcisi kullanır.
