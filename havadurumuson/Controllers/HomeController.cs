@@ -27,13 +27,12 @@ namespace havadurumuson.Controllers
         // Hava durumu bilgisini alacak metod
         private string GetWeather(string city, string county)
         {
-            string url = $"https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il={city}&ilce={county}";
+            string url = $"https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il={Uri.EscapeDataString(city)}&ilce={Uri.EscapeDataString(county)}";
 
             // Selenium tarayıcı ayarları
             ChromeOptions options = new ChromeOptions();
             options.AddArgument("--headless"); // Arka planda çalıştır
             options.AddArgument("--disable-gpu"); // GPU kullanımını devre dışı bırak
-            options.AddArgument("--no-sandbox"); // Sandbox modunu devre dışı bırak
 
             using (IWebDriver driver = new ChromeDriver(options))
             {
@@ -42,7 +41,7 @@ namespace havadurumuson.Controllers
                     driver.Navigate().GoToUrl(url);
 
                     // Sayfanın yüklenmesini bekle
-                    WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(0.1));
+                    WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
                     wait.Until(driver => ((IJavaScriptExecutor)driver).ExecuteScript("return document.readyState").Equals("complete"));
 
                     Console.WriteLine($"Şehir: {city} - İlçe: {county}");
@@ -64,7 +63,7 @@ namespace havadurumuson.Controllers
                 catch (Exception ex)
                 {
                     Console.WriteLine($"Hata: {ex.Message}");
-                    return $"Hata oluştu: {ex.Message}";
+                    return "Tahmin bilgisine şu anda ulaşılamıyor.";
                 }
             }
         }
@@ -75,7 +74,7 @@ namespace havadurumuson.Controllers
         [HttpPost]
         public IActionResult SaveLocation([FromBody] LocationModel location)
         {
-            if (location != null)
+            if (!string.IsNullOrWhiteSpace(location?.City) && !string.IsNullOrWhiteSpace(location.County))
             {
                 // Hava durumu bilgisini almak için GetWeather fonksiyonunu çağırıyoruz
                 string weatherInfo = GetWeather(location.City, location.County);

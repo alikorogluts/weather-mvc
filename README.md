@@ -4,7 +4,7 @@ ASP.NET Core MVC uygulaması, seçilen il ve ilçe için Meteoroloji Genel Müd�
 
 ## Yerel çalıştırma
 
-Proje .NET 6 hedefler. Uyumlu SDK ve ASP.NET Core çalışma zamanı, Google Chrome ve uyumlu bir ChromeDriver gerekir. İlk çalıştırmada sürücü indirmek için ağ erişimi gerekebilir.
+Proje .NET 10 hedefler. Uyumlu SDK ve ASP.NET Core çalışma zamanı, Google Chrome ve uyumlu bir ChromeDriver gerekir. İlk çalıştırmada sürücü indirmek için ağ erişimi gerekebilir.
 
 ```sh
 dotnet restore havadurumuson.sln
