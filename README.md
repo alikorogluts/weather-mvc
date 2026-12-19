@@ -1,4 +1,8 @@
-# İl ve ilçe hava durumu
+# Weather MVC — Original Project Archive
+
+> **The maintained combined application is now [Weather Dashboard](https://github.com/alikorogluts/weather-dashboard).** Its React interface and integrated Razor MVC page use the same ASP.NET Core weather service. See the new repository for setup, screenshots and verification.
+
+This repository preserves the original standalone MVC implementation and commit history. No source files have been removed. The legacy project relies on the original external services and browser automation; use the combined application for current development.
 
 ASP.NET Core MVC uygulaması, seçilen il ve ilçe için Meteoroloji Genel Müdürlüğünün tahmin sayfasını Selenium ile Chrome üzerinden açar. [HomeController](havadurumuson/Controllers/HomeController.cs) tarayıcı işlemlerini yürütür. Sonucu [Razor görünümleri](havadurumuson/Views) gösterir.
 
@@ -13,6 +17,6 @@ dotnet run --project havadurumuson/havadurumuson.csproj
 
 Terminaldeki adresi açıp bir il ve ilçe seç. Sonuç boşsa önce aynı konumu [MGM tahmin sayfasında](https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx) kontrol et. Sayfa yapısı değiştiğinde Selenium seçicilerini güncellemek gerekebilir.
 
-## İlgili proje
+## Birleştirilmiş proje
 
 [React ve .NET sürümü](https://github.com/alikorogluts/weather-dashboard) ayrı bir API ve Vite istemcisi kullanır.
